@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Delete {{ record.name }}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <a class="back-link" href="{{ url_for('record_detail', record_id=record.id) }}">← Keep this record</a>
+  <section class="card confirm-card">
+    <span class="warning-icon">!</span>
+    <p class="eyebrow">PLEASE CONFIRM</p>
+    <h1>Delete this student?</h1>
+    <p class="muted">You are about to permanently delete <strong>{{ record.name }}</strong> ({{ record.grade }}). This action cannot be undone.</p>
+    <form method="post" class="form-actions">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="button danger" type="submit">Yes, delete record</button>
+      <a class="button secondary" href="{{ url_for('record_detail', record_id=record.id) }}">Cancel</a>
+    </form>
+  </section>
+</div>
+{% endblock %}

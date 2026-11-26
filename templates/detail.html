@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ record.name }}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <a class="back-link" href="{{ url_for('index') }}">← Back to all records</a>
+  <section class="card detail-card">
+    <div class="detail-top"><span class="avatar avatar-large">{{ record.name[0]|upper }}</span><div><p class="eyebrow">STUDENT RECORD</p><h1>{{ record.name }}</h1><span class="grade-badge">{{ record.grade }}</span></div></div>
+    <div class="detail-divider"></div>
+    <dl class="detail-list">
+      <div><dt>Email address</dt><dd>{% if record.email %}<a href="mailto:{{ record.email }}">{{ record.email }}</a>{% else %}<span class="muted">Not provided</span>{% endif %}</dd></div>
+      <div><dt>Notes</dt><dd class="notes-value">{% if record.notes %}{{ record.notes }}{% else %}<span class="muted">No notes added.</span>{% endif %}</dd></div>
+      <div><dt>Added</dt><dd>{{ record.created_at }}</dd></div>
+    </dl>
+    <div class="form-actions detail-actions"><a class="button primary" href="{{ url_for('edit_record', record_id=record.id) }}">Edit record</a><a class="button danger-outline" href="{{ url_for('delete_record', record_id=record.id) }}">Delete</a></div>
+  </section>
+</div>
+{% endblock %}

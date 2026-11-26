@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{% if editing %}Edit record{% else %}Add a student{% endif %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <a class="back-link" href="{% if editing %}{{ url_for('record_detail', record_id=record.id) }}{% else %}{{ url_for('index') }}{% endif %}">← {% if editing %}Back to student{% else %}Back to all records{% endif %}</a>
+  <section class="card form-card">
+    <p class="eyebrow">STUDENT DIRECTORY</p>
+    <h1>{% if editing %}Edit student{% else %}Add a student{% endif %}</h1>
+    <p class="muted">{% if editing %}Update the information below and save your changes.{% else %}Fill in the details to add someone to your directory.{% endif %}</p>
+    {% if errors %}<div class="error-box" role="alert"><strong>Please check the following:</strong><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+    <form method="post" class="record-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="name">Student name <span class="required">*</span></label>
+      <input id="name" name="name" type="text" value="{{ record.name }}" maxlength="120" placeholder="e.g. Taylor Morgan" required autofocus>
+      <label for="grade">Grade or class <span class="required">*</span></label>
+      <input id="grade" name="grade" type="text" value="{{ record.grade }}" maxlength="80" placeholder="e.g. Grade 10" required>
+      <label for="email">Email address <span class="optional">Optional</span></label>
+      <input id="email" name="email" type="email" value="{{ record.email }}" maxlength="254" placeholder="student@example.com">
+      <label for="notes">Notes <span class="optional">Optional</span></label>
+      <textarea id="notes" name="notes" rows="4" maxlength="2000" placeholder="Any helpful details...">{{ record.notes }}</textarea>
+      <div class="form-actions"><button class="button primary" type="submit">{% if editing %}Save changes{% else %}Add student{% endif %}</button><a class="button secondary" href="{% if editing %}{{ url_for('record_detail', record_id=record.id) }}{% else %}{{ url_for('index') }}{% endif %}">Cancel</a></div>
+    </form>
+  </section>
+</div>
+{% endblock %}

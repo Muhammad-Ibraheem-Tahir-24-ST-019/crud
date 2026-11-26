@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}All records{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><p class="eyebrow">DIRECTORY</p><h1>Student records</h1><p class="muted">Keep your class information organized in one place.</p></div>
+  <a class="button primary" href="{{ url_for('create_record') }}">＋ Add a student</a>
+</section>
+<section class="card list-card">
+  <div class="list-toolbar">
+    <div><h2>All students</h2><p class="muted small">{{ records|length }} result{% if records|length != 1 %}s{% endif %}{% if query %} for “{{ query }}”{% endif %}</p></div>
+    <form class="search-form" action="{{ url_for('index') }}" method="get" role="search">
+      <label class="sr-only" for="search">Search records</label>
+      <input id="search" type="search" name="q" value="{{ query }}" placeholder="Search name or grade...">
+      <button class="button secondary" type="submit">Search</button>
+      {% if query %}<a class="clear-link" href="{{ url_for('index') }}">Clear</a>{% endif %}
+    </form>
+  </div>
+  {% if records %}
+  <div class="table-scroll"><table>
+    <thead><tr><th>Student</th><th>Grade / class</th><th>Email</th><th class="actions-heading">Actions</th></tr></thead>
+    <tbody>{% for record in records %}
+      <tr>
+        <td><a class="student-link" href="{{ url_for('record_detail', record_id=record.id) }}"><span class="avatar">{{ record.name[0]|upper }}</span>{{ record.name }}</a></td>
+        <td><span class="grade-badge">{{ record.grade }}</span></td>
+        <td>{% if record.email %}<a class="email-link" href="mailto:{{ record.email }}">{{ record.email }}</a>{% else %}<span class="muted">—</span>{% endif %}</td>
+        <td class="row-actions"><a href="{{ url_for('record_detail', record_id=record.id) }}">View</a><a href="{{ url_for('edit_record', record_id=record.id) }}">Edit</a></td>
+      </tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}
+  <div class="empty-state"><span class="empty-icon">⌕</span><h3>{% if query %}No matching students{% else %}Your list is empty{% endif %}</h3><p>{% if query %}Try a different name or grade, or clear your search.{% else %}Add your first student to get started.{% endif %}</p>{% if not query %}<a class="button primary" href="{{ url_for('create_record') }}">Add a student</a>{% endif %}</div>
+  {% endif %}
+</section>
+{% endblock %}
